@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10233f">
+  <meta name="description" content="CSM Academy — belajar DJI Neo 2 dari beginner hingga aerial content creator.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>CSM Academy — DJI Neo 2 Learning Hub</title>
+<style>
+:root{--navy:#10233f;--navy2:#172f52;--blue:#19a9d6;--sky:#e9f7fc;--gold:#e9b949;--ink:#1c2938;--muted:#718096;--line:#e5ebf1;--bg:#f4f7fa;--white:#fff;--green:#16865b;--red:#c65353;--shadow:0 8px 28px rgba(16,35,63,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+.sidebar{background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 18px;border-bottom:1px solid #ffffff20}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#18b8e6,#e9b949);display:grid;place-items:center;color:#09213d;font-size:22px;font-weight:900}
+.brand strong{display:block;font-size:14px;letter-spacing:.08em}.brand small{color:#b7c9dc;font-size:11px}
+.nav-label{color:#8fa8c2;font-size:10px;font-weight:800;letter-spacing:.14em;padding:0 10px;margin-bottom:4px}
+nav{display:grid;gap:5px}nav button{border:0;background:transparent;color:#d5e2ef;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:11px;align-items:center;font-weight:600}
+nav button:hover,nav button.active{background:#ffffff18;color:#fff}nav .ico{width:20px;text-align:center}
+.side-note{margin-top:auto;background:#ffffff12;border:1px solid #ffffff1e;border-radius:14px;padding:14px;color:#c8d7e6;font-size:12px}
+.side-note b{color:#fff;display:block;margin-bottom:4px}
+main{padding:28px clamp(16px,3vw,42px) 60px;max-width:1400px;width:100%;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}
+.eyebrow{font-size:11px;letter-spacing:.13em;font-weight:800;color:var(--blue);text-transform:uppercase}
+h1{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:5px 0 6px;color:var(--navy)}
+.subtitle{color:var(--muted);margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 13px;border-radius:10px;font-weight:700;font-size:13px}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.danger{color:var(--red)}
+.view{display:none}.view.active{display:block}
+.hero{background:linear-gradient(115deg,#10233f,#1d4770 68%,#147fa8);border-radius:20px;padding:25px;color:white;display:flex;justify-content:space-between;gap:20px;align-items:center;box-shadow:var(--shadow);margin-bottom:20px;overflow:hidden}
+.hero h2{font-size:24px;margin:4px 0 8px}.hero p{color:#d7e8f5;margin:0;max-width:650px}.hero .tag{color:#9ee7fa;font-size:11px;letter-spacing:.12em;font-weight:800}.hero-mark{font-size:76px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 14px rgba(16,35,63,.025)}
+.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.stat-label{font-size:12px;color:var(--muted);font-weight:650}.stat-value{font-size:27px;font-weight:850;color:var(--navy);margin:4px 0}.stat-foot{font-size:11px;color:var(--muted)}
+.progress{height:9px;background:#edf1f5;border-radius:30px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),#39c4d6);border-radius:30px;transition:width .25s}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 0 12px}.section-head h2{font-size:18px;margin:0;color:var(--navy)}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.phase{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:#fff;overflow:hidden}
+.phase-head{display:flex;align-items:center;gap:13px;padding:15px 17px;cursor:pointer}
+.phase-num{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--sky);color:#087ca3;font-weight:900}
+.phase-info{flex:1}.phase-info b{display:block;color:var(--navy)}.phase-info small{color:var(--muted)}
+.phase-progress{width:110px}.phase-progress small{display:block;text-align:right;color:var(--muted);font-size:11px;margin-bottom:4px}
+.phase-body{border-top:1px solid var(--line);padding:12px 16px 16px;display:none}.phase.open .phase-body{display:block}
+.lesson{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:start;padding:12px 4px;border-bottom:1px solid #f0f3f6}.lesson:last-child{border:0}
+.lesson input,.checkrow input{accent-color:var(--green);width:17px;height:17px;margin-top:3px}
+.lesson b{font-size:13px;color:var(--navy)}.lesson p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.pill{font-size:10px;font-weight:800;border-radius:30px;padding:4px 8px;background:#eef5fa;color:#47718e;white-space:nowrap}.pill.pre{background:#fff5db;color:#90650a}.pill.post{background:#e8f7f0;color:#18734f}
+.checkrow{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #f0f3f6;font-size:13px}.checkrow:last-child{border:0}
+.checkrow span{flex:1}.muted{color:var(--muted)}.small{font-size:12px}
+textarea,input[type=text],input[type=date],select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);outline:none}
+textarea:focus,input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #19a9d61a}
+label.field{display:block;font-size:12px;font-weight:750;color:#526174;margin:12px 0 6px}
+.task-card{border:1px solid var(--line);border-radius:13px;padding:14px;margin:10px 0;background:#fff}
+.task-card h3{font-size:14px;margin:0 0 5px;color:var(--navy)}.task-card p{font-size:12px;color:var(--muted);margin:0 0 10px}
+.task-meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.score{font-size:24px;font-weight:850;color:var(--navy)}
+.footer-note{font-size:11px;color:var(--muted);margin-top:18px}
+.toast{position:fixed;bottom:20px;right:20px;background:#10233f;color:#fff;padding:11px 16px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:10px}.brand{padding:2px 4px 10px}.side-note,.nav-label{display:none}nav{display:flex;overflow:auto;padding-bottom:2px}nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.hero-mark{font-size:52px}.span-3,.span-4{grid-column:span 6}.span-5,.span-7,.span-8{grid-column:span 12}}
+@media(max-width:560px){main{padding:18px 13px 40px}.topbar{align-items:flex-start;flex-direction:column}.hero{padding:19px}.hero h2{font-size:20px}.hero-mark{display:none}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.phase-progress{width:76px}.phase-head{padding:12px}.actions{width:100%}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">✦</div><div><strong>CIKARANG SKY MEDIA</strong><small>ACADEMY · DJI NEO 2</small></div></div>
+  <div><div class="nav-label">LEARNING HUB</div>
+  <nav>
+    <button class="active" data-view="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-view="curriculum"><span class="ico">▤</span>Kurikulum</button>
+    <button data-view="tasks"><span class="ico">✓</span>Tugas & Ujian</button>
+    <button data-view="readiness"><span class="ico">◈</span>Pre-Purchase</button>
+    <button data-view="portfolio"><span class="ico">▧</span>Portofolio</button>
+    <button data-view="notes"><span class="ico">✎</span>Catatan</button>
+  </nav></div>
+  <div class="side-note"><b>YOUR WORLD, FROM ABOVE.</b>Belajar bertahap. Terbang aman. Hasilkan karya yang bernilai.</div>
+</aside>
+<main>
+  <header class="topbar">
+    <div><div class="eyebrow">DRONE PILOT & CONTENT CREATOR PROGRAM</div><h1 id="pageTitle">Learning Dashboard</h1><p class="subtitle" id="pageSub">Pantau perjalanan dari pemula menuju aerial content creator.</p></div>
+    <div class="actions"><button class="btn" id="exportBtn">↓ Backup progres</button><button class="btn" id="importBtn">↑ Pulihkan</button><input id="importFile" type="file" accept="application/json" hidden></div>
+  </header>
+
+  <section class="view active" id="dashboard">
+    <div class="hero"><div><div class="tag">CSM ACADEMY · LEARNING JOURNEY</div><h2>From Beginner to Aerial Creator.</h2><p>Kurikulum DJI Neo 2 yang dilengkapi modul, tugas, ujian, checklist kesiapan pembelian, dan pencatatan portofolio. Progres tersimpan otomatis di browser perangkat ini.</p></div><div class="hero-mark">🚁</div></div>
+    <div class="grid">
+      <div class="card span-3"><div class="stat-label">PROGRES KURIKULUM</div><div class="stat-value" id="overallPct">0%</div><div class="progress"><i id="overallBar"></i></div><div class="stat-foot">Modul yang ditandai selesai</div></div>
+      <div class="card span-3"><div class="stat-label">MODUL SELESAI</div><div class="stat-value" id="doneCount">0/0</div><div class="stat-foot">Seluruh level pembelajaran</div></div>
+      <div class="card span-3"><div class="stat-label">KESIAPAN PEMBELIAN</div><div class="stat-value" id="readyPct">0%</div><div class="stat-foot">Checklist pre-purchase</div></div>
+      <div class="card span-3"><div class="stat-label">KARYA PORTOFOLIO</div><div class="stat-value" id="portfolioCount">0</div><div class="stat-foot">Karya yang sudah dicatat</div></div>
+      <div class="card span-7"><div class="section-head" style="margin-top:0"><div><h2>Perjalanan belajar</h2><p>Level aktif dan status penyelesaian.</p></div><button class="btn" onclick="showView('curriculum')">Buka kurikulum →</button></div><div id="phaseSummary"></div></div>
+      <div class="card span-5"><div class="section-head" style="margin-top:0"><div><h2>Fokus berikutnya</h2><p>Langkah yang disarankan.</p></div></div><div id="nextFocus" class="small"></div></div>
+      <div class="card span-12"><h2 style="font-size:16px;color:var(--navy);margin:0 0 8px">Catatan penting</h2><p class="small muted" style="margin:0">Kamu pernah menggunakan drone dengan remote, jadi program dimulai dari penyegaran kontrol dan keselamatan. Karena DJI Neo 2 belum dibeli, selesaikan persiapan Level 0 dan evaluasi investasi terlebih dahulu. Menyelesaikan checklist bukan kewajiban untuk membeli.</p></div>
+    </div>
+  </section>
+
+  <section class="view" id="curriculum">
+    <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Kurikulum lengkap</h2><p>Centang modul setelah materi dipelajari dan tugasnya diselesaikan.</p></div><span class="pill">8–10 minggu setelah drone tersedia</span></div><div id="curriculumList"></div></div>
+    <p class="footer-note">Catatan: estimasi durasi fleksibel. Praktik terbang hanya dilakukan setelah perangkat tersedia, di lokasi yang aman dan diizinkan.</p>
+  </section>
+
+  <section class="view" id="tasks">
+    <div class="grid">
+      <div class="card span-7"><div class="section-head" style="margin-top:0"><div><h2>Tugas & ujian</h2><p>Catat status, nilai, dan umpan balik setiap evaluasi.</p></div></div><div id="taskList"></div></div>
+      <div class="card span-5"><h2 style="font-size:17px;margin:0;color:var(--navy)">Input hasil ujian</h2><label class="field">Nama ujian / tugas</label><input id="examName" type="text" placeholder="Contoh: Ujian teori Level 0"><label class="field">Nilai (0–100)</label><input id="examScore" type="number" min="0" max="100" placeholder="80"><label class="field">Catatan evaluasi</label><textarea id="examNote" rows="4" placeholder="Hal yang sudah dikuasai dan perlu diperbaiki..."></textarea><button class="btn primary" style="margin-top:12px" id="saveExam">Simpan hasil</button><div class="section-head"><div><h2>Riwayat nilai</h2></div></div><div id="examHistory" class="small muted">Belum ada hasil ujian.</div></div>
+    </div>
+  </section>
+
+  <section class="view" id="readiness">
+    <div class="card"><div class="section-head" style="margin-top:0"><div><h2>Pre-Purchase Readiness</h2><p>Persiapan sebelum memutuskan membeli DJI Neo 2 Fly More Combo.</p></div><span class="pill pre">Belum checkout</span></div><div class="progress" style="margin-bottom:14px"><i id="readyBar"></i></div><div id="readinessList"></div><div class="footer-note">Checklist ini alat bantu keputusan, bukan rekomendasi otomatis untuk checkout. Pastikan cicilan dan dana penyangga aman.</div></div>
+  </section>
+
+  <section class="view" id="portfolio">
+    <div class="grid">
+      <div class="card span-5"><h2 style="font-size:17px;margin:0;color:var(--navy)">Tambah karya</h2><label class="field">Judul karya</label><input id="workTitle" type="text" placeholder="Contoh: Latihan reveal — area terbuka"><label class="field">Jenis karya</label><select id="workType"><option>Latihan pilot</option><option>Aerial cinematography</option><option>Video promosi</option><option>Dokumentasi event</option><option>Editing CapCut</option></select><label class="field">Tanggal</label><input id="workDate" type="date"><label class="field">Link file / video (opsional)</label><input id="workLink" type="text" placeholder="https://..."><label class="field">Catatan</label><textarea id="workNote" rows="3" placeholder="Teknik yang digunakan, hasil evaluasi..."></textarea><button class="btn primary" id="addWork" style="margin-top:12px">+ Simpan karya</button></div>
+      <div class="card span-7"><div class="section-head" style="margin-top:0"><div><h2>Portofolio CSM</h2><p>Daftar karya dan latihan yang sudah dibuat.</p></div></div><div id="workList" class="empty">Belum ada karya. Tambahkan hasil latihan pertamamu.</div></div>
+    </div>
+  </section>
+
+  <section class="view" id="notes">
+    <div class="card"><h2 style="font-size:17px;color:var(--navy);margin-top:0">Learning Journal</h2><p class="small muted">Simpan pertanyaan, pengalaman, atau hal yang ingin ditanyakan saat sesi belajar berikutnya.</p><label class="field">Tanggal</label><input type="date" id="noteDate"><label class="field">Catatan belajar</label><textarea id="journalText" rows="6" placeholder="Hari ini saya belajar..."></textarea><button class="btn primary" id="saveJournal" style="margin-top:12px">Simpan catatan</button><div class="section-head"><div><h2>Riwayat catatan</h2></div></div><div id="journalList"></div></div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast">Tersimpan</div>
+<script>
+const phases=[
+{title:"Level 0 — Pre-Purchase Foundation",duration:"1 minggu · tanpa drone",kind:"pre",desc:"Memahami perangkat, kontrol, keselamatan, regulasi, dan kelayakan investasi.",lessons:[
+["0.1","Mengenal DJI Neo 2","Pelajari komponen, spesifikasi utama, batas kemampuan, dan isi Fly More Combo."],
+["0.2","Mengenal RC-N3","Pahami Mode 2, fungsi stick, tombol, mode penerbangan, dan aplikasi DJI Fly."],
+["0.3","Flight Safety","Pelajari checklist pre-flight, baterai, cuaca, obstacle, RTH, dan kondisi darurat."],
+["0.4","Business Feasibility","Identifikasi calon pelanggan, hitung biaya, dan siapkan dana penyangga cicilan."]]},
+{title:"Level 1 — Basic Pilot",duration:"1–2 minggu · praktik setelah pembelian",kind:"post",desc:"Menguasai kontrol dasar dan kebiasaan penerbangan yang aman.",lessons:[
+["1.1","Pre-flight inspection","Periksa unit, propeller, baterai, kamera, firmware, dan area latihan."],
+["1.2","Take-off & landing","Latihan lepas landas dan mendarat secara terkendali."],
+["1.3","Hovering","Menjaga posisi dan orientasi drone dengan stabil."],
+["1.4","Basic movement","Latihan maju, mundur, kiri, kanan, dan pola persegi."],
+["1.5","Yaw & altitude","Mengatur arah badan drone dan ketinggian."],
+["1.6","Emergency procedure","Memahami brake, RTH, peringatan baterai, dan prosedur pendaratan."]]},
+{title:"Level 2 — Flight Mastery",duration:"1 minggu · praktik",kind:"post",desc:"Meningkatkan koordinasi stick, kontrol kecepatan, dan framing.",lessons:[
+["2.1","Smooth stick control","Gerakan stick halus dan bertahap."],
+["2.2","Combined movement","Menggabungkan gerak maju dengan yaw atau perubahan ketinggian."],
+["2.3","Cine mode practice","Mengambil klip dengan gerakan lambat dan konsisten."],
+["2.4","Camera framing","Memilih sudut, horizon, ruang objek, dan orientasi vertikal/horizontal."],
+["2.5","Flight pattern assessment","Rangkaian gerakan dan pendaratan yang terkontrol."]]},
+{title:"Level 3 — Aerial Cinematography",duration:"2 minggu · praktik",kind:"post",desc:"Membangun kemampuan visual untuk konten promosi dan dokumentasi.",lessons:[
+["3.1","Reveal shot","Memperlihatkan objek secara bertahap."],
+["3.2","Pull away shot","Menjauh untuk memperlihatkan lingkungan."],
+["3.3","Orbit shot","Mengitari objek dengan jarak dan komposisi aman."],
+["3.4","Top-down shot","Mengambil komposisi tegak ke bawah."],
+["3.5","Tracking shot","Mengikuti objek pada kondisi yang aman dan diizinkan."],
+["3.6","Shot planning","Membuat shot list, urutan klip, dan tujuan visual."],
+["3.7","Light & exposure","Memahami cahaya, exposure, dan konsistensi gambar."],
+["3.8","Cinematic sequence","Membuat rangkaian footage dengan awal, tengah, dan akhir."]]},
+{title:"Level 4 — CapCut Video Creator",duration:"1 minggu · bisa mulai sekarang",kind:"both",desc:"Mengolah footage menjadi video pendek yang siap dipublikasikan.",lessons:[
+["4.1","Footage selection","Memilih klip yang fokus, stabil, dan punya nilai visual."],
+["4.2","Cutting & sequencing","Menyusun klip menjadi cerita singkat."],
+["4.3","Color correction","Menyesuaikan exposure, contrast, saturation, dan white balance."],
+["4.4","Music & sound design","Memilih audio yang legal digunakan dan sesuai suasana."],
+["4.5","Branding & export","Menambahkan teks, logo, watermark, dan mengekspor video."]]},
+{title:"Level 5 — Commercial Creator",duration:"1–2 minggu",kind:"both",desc:"Mengubah kemampuan menjadi layanan yang terukur dan profesional.",lessons:[
+["5.1","Client briefing","Menggali tujuan, target audiens, dan kebutuhan klien."],
+["5.2","Location survey","Memeriksa ruang udara, izin, risiko, dan kelayakan lokasi."],
+["5.3","Shot list & production plan","Menyusun urutan pengambilan gambar dan rencana cadangan."],
+["5.4","Client delivery","Mengatur revisi, format file, deadline, dan serah terima."],
+["5.5","Pricing & proposal","Membuat penawaran, batas layanan, dan perhitungan biaya."],
+["5.6","Mock commercial project","Menyelesaikan simulasi proyek promosi dari briefing hingga hasil akhir."]]}
+];
+const readiness=["Memahami fungsi RC-N3 dan konfigurasi Mode 2","Mempelajari lima teknik pengambilan gambar","Membaca panduan keselamatan DJI Neo 2","Mempelajari aturan penerbangan drone di Indonesia","Membuat Facebook Page Cikarang Sky Media","Membuat katalog jasa awal","Mengidentifikasi dua calon pelanggan potensial","Menyiapkan dana penyangga minimal tiga kali cicilan","Memastikan paket Fly More Combo sesuai kebutuhan","Menyusun rencana cicilan dan biaya operasional"];
+const tasks=[
+["Ujian teori Level 0","Jelaskan kontrol RC-N3, mode penerbangan, RTH, dan checklist pre-flight.","Pre-Purchase"],
+["Praktik Basic Pilot","Demonstrasikan inspeksi, take-off, hovering, gerak dasar, dan landing aman.","Praktik"],
+["Flight Mastery Assessment","Buat rangkaian gerakan terkontrol dengan framing konsisten.","Praktik"],
+["Aerial Cinematography Project","Kumpulkan lima footage: reveal, pull away, orbit, top-down, dan tracking yang aman.","Portofolio"],
+["CapCut 30-second Promo","Buat video promosi 30 detik dengan alur opening, reveal, detail, closing.","Editing"],
+["Commercial Mock Project","Buat brief, survey, shot list, video final, caption, dan penawaran harga.","Final"]
+];
+let state=JSON.parse(localStorage.getItem("csmAcademyV1")||'{}');
+state.done=state.done||{};state.ready=state.ready||{};state.exams=state.exams||[];state.works=state.works||[];state.journals=state.journals||[];
+function save(){localStorage.setItem("csmAcademyV1",JSON.stringify(state));renderAll();toast("Progres tersimpan otomatis");}
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+function allLessons(){return phases.flatMap((p,pi)=>p.lessons.map((l,li)=>({id:`${pi}-${li}`,p,pi,li,l})))}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));let names={dashboard:["Learning Dashboard","Pantau perjalanan dari pemula menuju aerial content creator."],curriculum:["Kurikulum Pembelajaran","Modul bertahap dari persiapan pembelian hingga kesiapan komersial."],tasks:["Tugas & Ujian","Catat penilaian dan bukti kompetensi."],readiness:["Pre-Purchase Readiness","Persiapan sebelum memutuskan membeli DJI Neo 2."],portfolio:["Portofolio CSM","Arsipkan hasil latihan dan karya terbaik."],notes:["Learning Journal","Simpan catatan dan refleksi pembelajaran."]};document.getElementById("pageTitle").textContent=names[id][0];document.getElementById("pageSub").textContent=names[id][1];}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function renderCurriculum(){let el=document.getElementById("curriculumList");el.innerHTML=phases.map((p,pi)=>{let count=p.lessons.filter((_,li)=>state.done[`${pi}-${li}`]).length;return `<div class="phase ${pi===0?'open':''}"><div class="phase-head" onclick="this.parentElement.classList.toggle('open')"><div class="phase-num">${pi}</div><div class="phase-info"><b>${p.title}</b><small>${p.duration} · ${p.desc}</small></div><div class="phase-progress"><small>${count}/${p.lessons.length}</small><div class="progress"><i style="width:${pct(count,p.lessons.length)}%"></i></div></div></div><div class="phase-body">${p.lessons.map((l,li)=>{let id=`${pi}-${li}`,checked=!!state.done[id];return `<div class="lesson"><input type="checkbox" ${checked?'checked':''} onchange="toggleLesson('${id}',this.checked)"><div><b>${l[0]} · ${l[1]}</b><p>${l[2]}</p></div><span class="pill ${p.kind==='pre'?'pre':p.kind==='post'?'post':''}">${p.kind==='pre'?'Pre-purchase':p.kind==='post'?'Praktik':'Fleksibel'}</span></div>`}).join("")}</div></div>`}).join("")}
+function toggleLesson(id,v){state.done[id]=v;save()}
+function renderReadiness(){document.getElementById("readinessList").innerHTML=readiness.map((t,i)=>`<label class="checkrow"><input type="checkbox" ${state.ready[i]?'checked':''} onchange="toggleReady(${i},this.checked)"><span>${t}</span></label>`).join("");let n=readiness.filter((_,i)=>state.ready[i]).length;document.getElementById("readyPct").textContent=pct(n,readiness.length)+"%";document.getElementById("readyBar").style.width=pct(n,readiness.length)+"%"}
+function toggleReady(i,v){state.ready[i]=v;save()}
+function renderTasks(){document.getElementById("taskList").innerHTML=tasks.map((t,i)=>`<div class="task-card"><div class="task-meta"><span class="pill">${t[2]}</span>${state.exams.some(e=>e.task===i)?'<span class="pill post">Ada hasil</span>':''}</div><h3>${t[0]}</h3><p>${t[1]}</p><button class="btn" onclick="document.getElementById('examName').value='${t[0]}';document.getElementById('examName').focus()">Input hasil →</button></div>`).join("");document.getElementById("examHistory").innerHTML=state.exams.length?state.exams.slice().reverse().map(e=>`<div class="task-card"><b>${escapeHtml(e.name)}</b><div class="score">${e.score}/100 · ${e.score>=80?'Lulus target':'Perlu perbaikan'}</div><p>${escapeHtml(e.note||'Tidak ada catatan')}</p><small class="muted">${e.date}</small></div>`).join(""):'Belum ada hasil ujian.'}
+function renderPortfolio(){document.getElementById("portfolioCount").textContent=state.works.length;document.getElementById("workList").innerHTML=state.works.length?state.works.slice().reverse().map((w,i)=>`<div class="task-card"><div class="task-meta"><span class="pill">${escapeHtml(w.type)}</span><span class="pill">${escapeHtml(w.date||'Tanpa tanggal')}</span></div><h3>${escapeHtml(w.title)}</h3><p>${escapeHtml(w.note||'')}</p>${w.link?`<a href="${escapeAttr(w.link)}" target="_blank" rel="noopener">Buka karya ↗</a>`:''}<div style="text-align:right"><button class="btn danger" onclick="deleteWork(${state.works.length-1-i})">Hapus</button></div></div>`).join(""):'<div class="empty">Belum ada karya. Tambahkan hasil latihan pertamamu.</div>'}
+function deleteWork(i){if(confirm("Hapus catatan karya ini?")){state.works.splice(i,1);save()}}
+function renderJournal(){document.getElementById("journalList").innerHTML=state.journals.length?state.journals.slice().reverse().map(j=>`<div class="task-card"><b>${escapeHtml(j.date)}</b><p style="white-space:pre-wrap">${escapeHtml(j.text)}</p></div>`).join(""):'<p class="muted small">Belum ada catatan.</p>'}
+function renderDashboard(){let all=allLessons(),n=all.filter(x=>state.done[x.id]).length;document.getElementById("overallPct").textContent=pct(n,all.length)+"%";document.getElementById("overallBar").style.width=pct(n,all.length)+"%";document.getElementById("doneCount").textContent=`${n}/${all.length}`;let readyN=readiness.filter((_,i)=>state.ready[i]).length;document.getElementById("readyPct").textContent=pct(readyN,readiness.length)+"%";document.getElementById("phaseSummary").innerHTML=phases.map((p,pi)=>{let d=p.lessons.filter((_,li)=>state.done[`${pi}-${li}`]).length;return `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><b>${p.title}</b><span class="muted">${d}/${p.lessons.length}</span></div><div class="progress"><i style="width:${pct(d,p.lessons.length)}%"></i></div></div>`}).join("");let next=all.find(x=>!state.done[x.id]);document.getElementById("nextFocus").innerHTML=next?`<span class="pill">${next.p.title}</span><h3 style="color:var(--navy);margin:10px 0 5px">${next.l[0]} · ${next.l[1]}</h3><p class="muted">${next.l[2]}</p><button class="btn primary" onclick="showView('curriculum')">Lanjut belajar →</button>`:'<b>Semua modul ditandai selesai.</b><p>Siapkan ujian akhir dan evaluasi portofolio.'}
+function renderAll(){renderCurriculum();renderReadiness();renderTasks();renderPortfolio();renderJournal();renderDashboard()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function escapeAttr(s){return escapeHtml(s).replace(/javascript:/gi,'')}
+document.getElementById("saveExam").onclick=()=>{let name=document.getElementById("examName").value.trim(),score=Number(document.getElementById("examScore").value),note=document.getElementById("examNote").value.trim();if(!name||!Number.isFinite(score)||score<0||score>100){alert("Isi nama ujian dan nilai 0–100.");return}state.exams.push({name,score,note,date:new Date().toLocaleDateString("id-ID")});document.getElementById("examName").value="";document.getElementById("examScore").value="";document.getElementById("examNote").value="";save()};
+document.getElementById("addWork").onclick=()=>{let title=document.getElementById("workTitle").value.trim();if(!title){alert("Isi judul karya terlebih dahulu.");return}state.works.push({title,type:document.getElementById("workType").value,date:document.getElementById("workDate").value,link:document.getElementById("workLink").value.trim(),note:document.getElementById("workNote").value.trim()});["workTitle","workDate","workLink","workNote"].forEach(id=>document.getElementById(id).value="");save()};
+document.getElementById("saveJournal").onclick=()=>{let text=document.getElementById("journalText").value.trim();if(!text){alert("Tulis catatan terlebih dahulu.");return}state.journals.push({date:document.getElementById("noteDate").value||new Date().toLocaleDateString("id-ID"),text});document.getElementById("journalText").value="";save()};
+document.getElementById("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="CSM_Academy_Progress_Backup.json";a.click();URL.revokeObjectURL(a.href);toast("Backup progres diunduh")};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||typeof x!=="object"||!x.done||!x.ready)throw Error();state=x;save();toast("Progres berhasil dipulihkan")}catch(err){alert("File backup tidak valid.")}e.target.value=""};
+document.getElementById("workDate").value=new Date().toISOString().slice(0,10);document.getElementById("noteDate").value=new Date().toISOString().slice(0,10);
+renderAll();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.warn("Service worker belum aktif:", err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
