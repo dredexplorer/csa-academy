@@ -1,4 +1,4 @@
-CSM ACADEMY — PWA v1.1
+CSM ACADEMY — PWA v1.2
 
 Isi paket:
 - index.html: aplikasi CSM Academy
@@ -17,3 +17,6 @@ PENTING:
 - Untuk install dan offline, situs perlu disajikan melalui HTTPS atau localhost.
 - Progres modul tetap disimpan lokal di browser (localStorage). Paket ini belum menyinkronkan progres antarperangkat.
 - Backup/restore JSON yang sudah ada tetap tersedia untuk memindahkan progres manual.
+
+
+Update v1.2: perbaikan layout mobile, mengurangi horizontal overflow, kartu menjadi satu kolom di layar kecil, navigasi dapat digeser horizontal.

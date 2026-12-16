@@ -63,6 +63,47 @@ label.field{display:block;font-size:12px;font-weight:750;color:#526174;margin:12
 .toast{position:fixed;bottom:20px;right:20px;background:#10233f;color:#fff;padding:11px 16px;border-radius:10px;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}
 @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:10px}.brand{padding:2px 4px 10px}.side-note,.nav-label{display:none}nav{display:flex;overflow:auto;padding-bottom:2px}nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.hero-mark{font-size:52px}.span-3,.span-4{grid-column:span 6}.span-5,.span-7,.span-8{grid-column:span 12}}
 @media(max-width:560px){main{padding:18px 13px 40px}.topbar{align-items:flex-start;flex-direction:column}.hero{padding:19px}.hero h2{font-size:20px}.hero-mark{display:none}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.phase-progress{width:76px}.phase-head{padding:12px}.actions{width:100%}.actions .btn{flex:1}}
+
+/* v1.2 MOBILE RESPONSIVE PATCH */
+html, body { width:100%; max-width:100%; overflow-x:hidden; }
+.app, .sidebar, main, .view, .grid, .card, .hero, .phase, .phase-head,
+.phase-info, .task-card, .topbar, .brand, nav { min-width:0; max-width:100%; }
+main { overflow-wrap:anywhere; }
+.hero > div:first-child { min-width:0; }
+.hero p, .subtitle, .phase-info small, .lesson p { overflow-wrap:anywhere; }
+img, video, iframe, canvas, table { max-width:100%; }
+@media (max-width:900px) {
+  .app { display:flex; flex-direction:column; width:100%; }
+  .sidebar { width:100%; padding:10px 12px; gap:8px; }
+  .brand { width:100%; }
+  nav { width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; flex-wrap:nowrap; -webkit-overflow-scrolling:touch; }
+  nav button { flex:0 0 auto; }
+  main { width:100%; max-width:100%; padding:18px 14px 40px; }
+  .grid { grid-template-columns:minmax(0,1fr); }
+  .span-3,.span-4,.span-5,.span-6,.span-7,.span-8,.span-12 { grid-column:1 / -1; }
+  .hero { width:100%; }
+}
+@media (max-width:560px) {
+  body { font-size:14px; }
+  main { padding:14px 12px 32px; }
+  .topbar { width:100%; gap:12px; }
+  h1 { font-size:clamp(23px,7vw,30px); }
+  .hero { padding:17px 15px; border-radius:15px; }
+  .hero h2 { font-size:19px; line-height:1.25; }
+  .card { padding:15px; }
+  .section-head { align-items:flex-start; flex-direction:column; }
+  .phase-head { gap:9px; padding:11px; }
+  .phase-info { overflow-wrap:anywhere; }
+  .phase-info small { display:block; }
+  .phase-progress { flex:0 0 66px; width:66px; }
+  .lesson { grid-template-columns:20px minmax(0,1fr); gap:8px; }
+  .lesson .pill { grid-column:2; justify-self:start; }
+  .actions { display:grid; grid-template-columns:1fr 1fr; width:100%; }
+  .actions .btn { min-width:0; padding:9px 7px; }
+  .task-meta { flex-wrap:wrap; }
+  .toast { left:12px; right:12px; bottom:12px; text-align:center; }
+}
+
 </style>
 </head>
 <body>
