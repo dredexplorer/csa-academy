@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "CSM Academy \u2014 DJI Neo 2",
+  "name": "CSM Academy — DJI Neo 2",
   "short_name": "CSM Academy",
-  "description": "Learning Hub Cikarang Sky Media untuk DJI Neo 2.",
+  "description": "CSM Academy v1.4.0 — Learning Hub Cikarang Sky Media untuk DJI Neo 2.",
   "lang": "id-ID",
   "start_url": "./index.html",
   "scope": "./",

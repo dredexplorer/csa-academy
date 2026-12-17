@@ -1,0 +1,19 @@
+CSM ACADEMY v1.4.0 — RELEASE PROOF & DRIVE SETTINGS
+Tanggal build: 2026-12-17
+
+PERBAIKAN
+1. Menambahkan panel Pengaturan Google Drive yang sebelumnya dirujuk oleh JavaScript tetapi elemen form-nya tidak ada di halaman. Ini penyebab pengaturan tidak terlihat dan referensi elemen konfigurasi gagal.
+2. Form pengaturan kini tampil langsung di menu Portofolio, di bawah tombol upload.
+3. Menambahkan penyimpanan URL Web App dan token ke localStorage browser ini, validasi URL /exec, serta tombol tampil/sembunyikan token.
+4. Menambahkan versi aplikasi dan pemeriksaan commit GitHub publik di sidebar. Commit SHA ditampilkan dari GitHub API jika tersedia; ini membuktikan commit file index.html ada, bukan bukti independen bahwa seluruh deployment Pages sudah selesai.
+5. Cache PWA dinaikkan ke v1.4 agar browser meminta aset versi baru.
+
+STATUS RILIS
+- Paket v1.4.0 dibuat, belum diunggah/commit ke GitHub oleh pembuat paket.
+- Commit SHA dan status deployment baru akan terisi setelah file diunggah ke repository dan halaman dibuka ulang.
+
+CARA UPDATE GITHUB
+Upload isi folder paket (index.html, sw.js, manifest.webmanifest, icons/) ke ROOT repository dredexplorer/csa-academy dan replace file lama. Jangan upload GoogleAppsScript_Code.gs atau file README ke root web app.
+
+SETELAH DEPLOY
+Buka https://dredexplorer.github.io/csa-academy/ lalu Portofolio > Pengaturan Google Drive. Masukkan Web App URL /exec dan secret token yang sama dengan Script Properties. Simpan. Uji upload foto privat terlebih dahulu.

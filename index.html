@@ -7,7 +7,7 @@
   <meta name="description" content="CSM Academy — belajar DJI Neo 2 dari beginner hingga aerial content creator.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>CSM Academy — DJI Neo 2 Learning Hub</title>
+<title>CSM Academy v1.4.0 — DJI Neo 2 Learning Hub</title>
 <style>
 :root{--navy:#10233f;--navy2:#172f52;--blue:#19a9d6;--sky:#e9f7fc;--gold:#e9b949;--ink:#1c2938;--muted:#718096;--line:#e5ebf1;--bg:#f4f7fa;--white:#fff;--green:#16865b;--red:#c65353;--shadow:0 8px 28px rgba(16,35,63,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -21,6 +21,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 nav{display:grid;gap:5px}nav button{border:0;background:transparent;color:#d5e2ef;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:11px;align-items:center;font-weight:600}
 nav button:hover,nav button.active{background:#ffffff18;color:#fff}nav .ico{width:20px;text-align:center}
 .side-note{margin-top:auto;background:#ffffff12;border:1px solid #ffffff1e;border-radius:14px;padding:14px;color:#c8d7e6;font-size:12px}
+.release-proof{border:1px solid #ffffff28;background:#ffffff0c;border-radius:12px;padding:10px 12px;color:#d9e7f5;font-size:11px;line-height:1.55}.release-proof b{color:#fff}.release-proof .proof-line{display:flex;justify-content:space-between;gap:8px}.release-proof code{font-size:10px;overflow-wrap:anywhere;color:#b8eaff}.release-proof .proof-status{color:#ffd979;font-weight:800}.drive-settings{margin-top:14px;padding:14px;border:1px dashed #b9c8d8;border-radius:12px;background:#f8fbfd}.drive-settings h3{font-size:14px;color:var(--navy);margin:0 0 4px}.drive-settings .hint{font-size:11px;color:var(--muted);margin:4px 0 10px}.drive-settings input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;margin:5px 0 9px}.drive-settings .btn{margin-top:4px}
 .side-note b{color:#fff;display:block;margin-bottom:4px}
 main{padding:28px clamp(16px,3vw,42px) 60px;max-width:1400px;width:100%;margin:0 auto}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}
@@ -119,7 +120,7 @@ img, video, iframe, canvas, table { max-width:100%; }
     <button data-view="portfolio"><span class="ico">▧</span>Portofolio</button>
     <button data-view="notes"><span class="ico">✎</span>Catatan</button>
   </nav></div>
-  <div class="side-note"><b>YOUR WORLD, FROM ABOVE.</b>Belajar bertahap. Terbang aman. Hasilkan karya yang bernilai.</div>
+  <div class="release-proof" id="releaseProof"><div class="proof-line"><b>APP VERSION</b><b>v1.4.0</b></div><div class="proof-line"><span>BUILD</span><span>2026-12-17</span></div><div class="proof-line"><span>GITHUB</span><span class="proof-status" id="deployStatus">Memeriksa…</span></div><div style="margin-top:4px">Commit: <code id="commitSha">Menunggu verifikasi GitHub</code></div></div><div class="side-note"><b>YOUR WORLD, FROM ABOVE.</b>Belajar bertahap. Terbang aman. Hasilkan karya yang bernilai.</div>
 </aside>
 <main>
   <header class="topbar">
@@ -165,7 +166,8 @@ img, video, iframe, canvas, table { max-width:100%; }
       <p class="small muted">Batas upload disarankan 15 MB per file. File disimpan di Google Drive.</p>
       <label class="field">Link file / video (opsional)</label><input id="workLink" type="url" placeholder="Diisi otomatis setelah upload"><label class="field">Catatan</label><textarea id="workNote" rows="3" placeholder="Teknik yang digunakan, hasil evaluasi..."></textarea><button class="btn blue" id="uploadEvidence" style="margin-top:12px">↑ Upload bukti ke Drive</button>
       <button class="btn primary" id="addWork" style="margin-top:8px">+ Simpan karya tanpa upload</button>
-      <div class="small muted" id="driveStatus" style="margin-top:8px">Drive belum dikonfigurasi. Isi URL Web App dan kode akses di Pengaturan Drive.</div></div>
+      <div class="small muted" id="driveStatus" style="margin-top:8px">Drive belum dikonfigurasi. Buka Pengaturan Google Drive di bawah ini.</div>
+      <div class="drive-settings" id="driveSettings"><h3>⚙ Pengaturan Google Drive</h3><p class="hint">Masukkan URL Web App Apps Script (akhiran /exec) dan token yang sudah disimpan di Script Properties.</p><label class="field" for="driveUrl">Web App URL</label><input id="driveUrl" type="url" autocomplete="url" placeholder="https://script.google.com/macros/s/.../exec"><label class="field" for="driveToken">Kode akses / Secret token</label><input id="driveToken" type="password" autocomplete="new-password" placeholder="Tempel token rahasia di sini"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="saveDriveConfig" type="button">Simpan pengaturan</button><button class="btn" id="toggleDriveToken" type="button">Lihat token</button></div><div class="small muted" id="driveConfigStatus" role="status" style="margin-top:8px">Belum tersimpan pada browser ini.</div><p class="hint">Token disimpan di browser perangkat ini saja. Jangan bagikan token atau commit ke GitHub.</p></div></div>
       <div class="card span-7"><div class="section-head" style="margin-top:0"><div><h2>Portofolio CSM</h2><p>Daftar karya dan latihan yang sudah dibuat.</p></div></div><div id="workList" class="empty">Belum ada karya. Tambahkan hasil latihan pertamamu.</div></div>
     </div>
   </section>
@@ -253,13 +255,17 @@ document.getElementById("saveExam").onclick=()=>{let name=document.getElementByI
 const driveConfig=JSON.parse(localStorage.getItem("csmDriveConfig")||"{}");
 document.getElementById("driveUrl").value=driveConfig.url||"";
 document.getElementById("driveToken").value=driveConfig.token||"";
+if(driveConfig.url&&driveConfig.token){document.getElementById("driveConfigStatus").textContent="Konfigurasi ditemukan di browser ini.";document.getElementById("driveStatus").textContent="Google Drive sudah dikonfigurasi. Coba upload bukti privat.";}
 document.getElementById("saveDriveConfig").onclick=()=>{
   const url=document.getElementById("driveUrl").value.trim(),token=document.getElementById("driveToken").value.trim();
-  if(!url.startsWith("https://script.google.com/macros/s/")||!url.endsWith("/exec")||!token){alert("Masukkan URL Web App Apps Script dan kode akses yang valid.");return}
+  if(!url.startsWith("https://script.google.com/macros/s/")||!url.endsWith("/exec")||!token){alert("Masukkan URL Web App Apps Script yang berakhiran /exec dan kode akses yang valid.");return}
   localStorage.setItem("csmDriveConfig",JSON.stringify({url,token}));
-  document.getElementById("driveConfigStatus").textContent="Pengaturan tersimpan di browser ini.";
-  document.getElementById("driveStatus").textContent="Google Drive siap digunakan dari perangkat ini.";
+  document.getElementById("driveConfigStatus").textContent="✓ Pengaturan tersimpan di browser ini.";
+  document.getElementById("driveStatus").textContent="Google Drive siap diuji. Upload satu foto dengan visibilitas Privat terlebih dahulu.";
 };
+document.getElementById("toggleDriveToken").onclick=()=>{const el=document.getElementById("driveToken");el.type=el.type==="password"?"text":"password";document.getElementById("toggleDriveToken").textContent=el.type==="password"?"Lihat token":"Sembunyikan token";};
+// Deployment proof: fetch the latest commit touching index.html from the public GitHub repository.
+(async()=>{const status=document.getElementById("deployStatus"),sha=document.getElementById("commitSha");try{const r=await fetch("https://api.github.com/repos/dredexplorer/csa-academy/commits?path=index.html&per_page=1",{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});if(!r.ok)throw Error("GitHub API "+r.status);const a=await r.json();if(!a.length)throw Error("Commit belum ditemukan");status.textContent="Commit ditemukan";status.style.color="#9be5bd";sha.textContent=a[0].sha.slice(0,12);sha.title=a[0].sha;sha.parentElement.title="Commit terakhir pada index.html: "+a[0].commit.author.date;}catch(e){status.textContent="Belum terverifikasi";sha.textContent="GitHub tidak dapat diperiksa";}})();
 document.getElementById("uploadEvidence").onclick=async()=>{
   const file=document.getElementById("evidenceFile").files[0];
   const title=document.getElementById("workTitle").value.trim();
