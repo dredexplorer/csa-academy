@@ -1,0 +1,17 @@
+CSM Academy v1.5.1 — Media Processing UX & Release Journey
+Build date: 2026-12-18
+
+Changes
+- Added a centered, dimmed progress overlay for upload and thumbnail processing.
+- Progress messages now explain file reading, thumbnail generation, Drive upload, and completion.
+- Video thumbnails sample random frames from the middle-to-late portion of the clip rather than always using the opening frame.
+- Samples are checked for near-white/blank frames; the generator retries up to eight times and keeps a useful candidate.
+- Added a visible Release Journey in the sidebar with version history.
+- Updated service-worker cache name to v1.5.1.
+
+Important
+- Existing upload limit remains 15 MB. This release does not add video compression or resumable upload.
+- Original media is not modified.
+- Existing portfolio entries are not automatically backfilled with thumbnails.
+- Google Apps Script code is unchanged from v1.5.0. Do not replace or redeploy Apps Script for this release unless your current Apps Script editor has unsaved changes; save any intended code changes first.
+- GitHub commit SHA and Pages deployment are not claimed as verified until checked after the user commits and publishes this package.
