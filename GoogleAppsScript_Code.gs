@@ -1,5 +1,5 @@
 /**
- * CSM Academy v1.5.0 — Google Drive upload bridge + same-permission thumbnails
+ * CSM Academy v1.6.0 — Drive quota monitor + existing upload bridge
  * Deploy as Web App: Execute as Me; access Anyone.
  * Keep Script Property CSM_UPLOAD_TOKEN unchanged from your existing deployment.
  */
@@ -13,9 +13,14 @@ function doPost(e) {
     const body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     const expected = PropertiesService.getScriptProperties().getProperty(PROP_TOKEN);
     if (!expected || !body.token || !safeEqual_(String(body.token), String(expected))) return json_({ok:false,error:"Unauthorized"});
+    if (body.action === "storage") {
+      const used = DriveApp.getStorageUsed();
+      const limit = DriveApp.getStorageLimit();
+      return json_({ok:true,used:used,limit:limit,available:Math.max(0,limit-used),checkedAt:new Date().toISOString()});
+    }
     if (!body.base64 || !body.fileName || !body.mimeType) return json_({ok:false,error:"Missing file data"});
     const bytes = Utilities.base64Decode(body.base64);
-    if (bytes.length > MAX_BYTES) return json_({ok:false,error:"File exceeds 15 MB"});
+    if (bytes.length > MAX_BYTES) return json_({ok:false,error:"File exceeds 15 MB. Current Apps Script bridge limit is not the Google Drive quota."});
     const visibility = body.visibility === "public" ? "public" : "private";
     const root = getOrCreateFolder_(ROOT_FOLDER_NAME);
     const evidence = getOrCreateFolderIn_(root, "02_BUKTI_LATIHAN");

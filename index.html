@@ -7,7 +7,7 @@
   <meta name="description" content="CSM Academy — belajar DJI Neo 2 dari beginner hingga aerial content creator.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>CSM Academy v1.5.1 — DJI Neo 2 Learning Hub</title>
+<title>CSM Academy v1.6.0 — DJI Neo 2 Learning Hub</title>
 <style>
 :root{--navy:#10233f;--navy2:#172f52;--blue:#19a9d6;--sky:#e9f7fc;--gold:#e9b949;--ink:#1c2938;--muted:#718096;--line:#e5ebf1;--bg:#f4f7fa;--white:#fff;--green:#16865b;--red:#c65353;--shadow:0 8px 28px rgba(16,35,63,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -21,7 +21,8 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 nav{display:grid;gap:5px}nav button{border:0;background:transparent;color:#d5e2ef;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:11px;align-items:center;font-weight:600}
 nav button:hover,nav button.active{background:#ffffff18;color:#fff}nav .ico{width:20px;text-align:center}
 .side-note{margin-top:auto;background:#ffffff12;border:1px solid #ffffff1e;border-radius:14px;padding:14px;color:#c8d7e6;font-size:12px}
-.release-proof{border:1px solid #ffffff28;background:#ffffff0c;border-radius:12px;padding:10px 12px;color:#d9e7f5;font-size:11px;line-height:1.55}.release-proof b{color:#fff}.release-proof .proof-line{display:flex;justify-content:space-between;gap:8px}.release-proof code{font-size:10px;overflow-wrap:anywhere;color:#b8eaff}.release-proof .proof-status{color:#ffd979;font-weight:800}.drive-settings{margin-top:14px;padding:14px;border:1px dashed #b9c8d8;border-radius:12px;background:#f8fbfd}.drive-settings h3{font-size:14px;color:var(--navy);margin:0 0 4px}.drive-settings .hint{font-size:11px;color:var(--muted);margin:4px 0 10px}.drive-settings input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;margin:5px 0 9px}.drive-settings .btn{margin-top:4px}
+.release-proof{border:1px solid #ffffff28;background:#ffffff0c;border-radius:12px;padding:10px 12px;color:#d9e7f5;font-size:11px;line-height:1.55}.release-proof b{color:#fff}.release-proof .proof-line{display:flex;justify-content:space-between;gap:8px}.release-proof code{font-size:10px;overflow-wrap:anywhere;color:#b8eaff}.release-proof .proof-status{color:#ffd979;font-weight:800}.storage-card{grid-column:1/-1}.storage-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.storage-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 10px}.storage-stats>div{background:#f7fafc;border:1px solid var(--line);border-radius:11px;padding:11px}.storage-stats strong{display:block;color:var(--navy);font-size:19px;margin-top:3px}.storage-progress{height:12px}.storage-progress>i{background:linear-gradient(90deg,#19a9d6,#16865b)}.storage-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:7px}.storage-warning{font-size:12px;color:#53677b;background:#f4f8fb;border-radius:9px;padding:9px 11px;margin-top:10px}.storage-warning.warn{background:#fff6e5;color:#8a5b0a}.storage-warning.danger{background:#fff0f0;color:#a53d3d}@media(max-width:560px){.storage-head{align-items:flex-start;flex-direction:column}.storage-stats{grid-template-columns:1fr}.storage-stats strong{font-size:17px}}
+.drive-settings{margin-top:14px;padding:14px;border:1px dashed #b9c8d8;border-radius:12px;background:#f8fbfd}.drive-settings h3{font-size:14px;color:var(--navy);margin:0 0 4px}.drive-settings .hint{font-size:11px;color:var(--muted);margin:4px 0 10px}.drive-settings input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;margin:5px 0 9px}.drive-settings .btn{margin-top:4px}
 .side-note b{color:#fff;display:block;margin-bottom:4px}
 main{padding:28px clamp(16px,3vw,42px) 60px;max-width:1400px;width:100%;margin:0 auto}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}
@@ -132,7 +133,7 @@ img, video, iframe, canvas, table { max-width:100%; }
     <button data-view="portfolio"><span class="ico">▧</span>Portofolio</button>
     <button data-view="notes"><span class="ico">✎</span>Catatan</button>
   </nav></div>
-  <div class="release-proof" id="releaseProof"><div class="proof-line"><b>APP VERSION</b><b>v1.5.1</b></div><div class="proof-line"><span>BUILD</span><span>2026-12-18</span></div><div class="proof-line"><span>GITHUB</span><span class="proof-status" id="deployStatus">Memeriksa…</span></div><div style="margin-top:4px">Commit: <code id="commitSha">Menunggu verifikasi GitHub</code></div><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800;color:#fff">Release journey</summary><div style="margin-top:7px">v1.5.1 · Progress overlay, random video frame, blank-frame rejection.<br>v1.5.0 · Portfolio gallery & Drive thumbnails.<br>v1.4.0 · Google Drive settings & release proof.<br>v1.3.0 · Google Drive upload bridge.</div><div class="proof-status" id="releaseDeployState" style="margin-top:6px">Menunggu verifikasi commit dan deployment</div></details></div><div class="side-note"><b>YOUR WORLD, FROM ABOVE.</b>Belajar bertahap. Terbang aman. Hasilkan karya yang bernilai.</div>
+  <div class="release-proof" id="releaseProof"><div class="proof-line"><b>APP VERSION</b><b>v1.6.0</b></div><div class="proof-line"><span>BUILD</span><span>2026-12-18</span></div><div class="proof-line"><span>GITHUB</span><span class="proof-status" id="deployStatus">Memeriksa…</span></div><div style="margin-top:4px">Commit: <code id="commitSha">Menunggu verifikasi GitHub</code></div><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800;color:#fff">Release journey</summary><div style="margin-top:7px">v1.6.0 · Drive quota monitor, capacity warnings, upload preflight.<br>v1.5.1 · Progress overlay, random video frame, blank-frame rejection.<br>v1.5.0 · Portfolio gallery & Drive thumbnails.<br>v1.4.0 · Google Drive settings & release proof.<br>v1.3.0 · Google Drive upload bridge.</div><div class="proof-status" id="releaseDeployState" style="margin-top:6px">Menunggu verifikasi commit dan deployment</div></details></div><div class="side-note"><b>YOUR WORLD, FROM ABOVE.</b>Belajar bertahap. Terbang aman. Hasilkan karya yang bernilai.</div>
 </aside>
 <main>
   <header class="topbar">
@@ -170,6 +171,12 @@ img, video, iframe, canvas, table { max-width:100%; }
   </section>
 
   <section class="view" id="portfolio">
+    <div class="card span-12 storage-card" style="margin-bottom:16px">
+      <div class="storage-head"><div><h2 style="font-size:17px;margin:0;color:var(--navy)">Google Drive Storage</h2><p class="small muted" style="margin:3px 0 0">Pemakaian file Drive dan batas penyimpanan yang dilaporkan Apps Script.</p></div><button class="btn" id="refreshStorage" type="button">↻ Perbarui kapasitas</button></div>
+      <div class="storage-stats"><div><span class="stat-label">Terpakai</span><strong id="storageUsed">Belum diperiksa</strong></div><div><span class="stat-label">Total kuota</span><strong id="storageLimit">—</strong></div><div><span class="stat-label">Sisa hitungan Drive*</span><strong id="storageFree">—</strong></div></div>
+      <div class="progress storage-progress"><i id="storageBar"></i></div><div class="storage-foot"><span id="storagePercent">Tekan Perbarui kapasitas untuk membaca kuota Drive.</span><span id="storageUpdated"></span></div>
+      <div class="storage-warning" id="storageWarning" role="status">Kuota belum diperiksa. Upload tetap dibatasi 15 MB per file melalui Apps Script.</div>
+    </div>
     <div class="grid">
       <div class="card span-5"><h2 style="font-size:17px;margin:0;color:var(--navy)">Tambah karya</h2><label class="field">Judul karya</label><input id="workTitle" type="text" placeholder="Contoh: Latihan reveal — area terbuka"><label class="field">Jenis karya</label><select id="workType"><option>Latihan pilot</option><option>Aerial cinematography</option><option>Video promosi</option><option>Dokumentasi event</option><option>Editing CapCut</option></select><label class="field">Tanggal</label><input id="workDate" type="date"><label class="field">Upload bukti (foto/video)</label>
       <input id="evidenceFile" type="file" accept="image/*,video/*">
@@ -285,9 +292,21 @@ document.getElementById("saveDriveConfig").onclick=()=>{
   if(!url.startsWith("https://script.google.com/macros/s/")||!url.endsWith("/exec")||!token){alert("Masukkan URL Web App Apps Script yang berakhiran /exec dan kode akses yang valid.");return}
   localStorage.setItem("csmDriveConfig",JSON.stringify({url,token}));
   document.getElementById("driveConfigStatus").textContent="✓ Pengaturan tersimpan di browser ini.";
-  document.getElementById("driveStatus").textContent="Google Drive siap diuji. Upload satu foto dengan visibilitas Privat terlebih dahulu.";
+  document.getElementById("driveStatus").textContent="Google Drive siap. Periksa kapasitas sebelum upload.";
+  refreshDriveStorage(false).catch(()=>{});
 };
 document.getElementById("toggleDriveToken").onclick=()=>{const el=document.getElementById("driveToken");el.type=el.type==="password"?"text":"password";document.getElementById("toggleDriveToken").textContent=el.type==="password"?"Lihat token":"Sembunyikan token";};
+function humanBytes(n){if(!Number.isFinite(Number(n)))return "—";const u=["B","GB","TB","PB"];let v=Number(n),i=0;if(v<1024)return Math.round(v)+" B";v/=1024;while(v>=1024&&i<2){v/=1024;i++}return v.toFixed(2)+" "+u[i+1]}
+async function refreshDriveStorage(showOverlay=false){
+  const cfg=JSON.parse(localStorage.getItem("csmDriveConfig")||"{}");if(!cfg.url||!cfg.token){document.getElementById("storageWarning").textContent="Konfigurasikan URL Web App dan token Google Drive terlebih dahulu.";return null}
+  const btn=document.getElementById("refreshStorage");btn.disabled=true;btn.textContent="Memeriksa…";if(showOverlay)showBusy("Memeriksa kapasitas Google Drive","Mengambil informasi kuota akun…",20,"Tidak ada file yang diubah.");
+  try{const r=await fetch(cfg.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"storage",token:cfg.token}),redirect:"follow"});const d=await r.json();if(!d.ok)throw Error(d.error||"Gagal membaca kuota");
+    const used=Number(d.used),limit=Number(d.limit),free=Math.max(0,limit-used),pct=limit>0?Math.min(100,used/limit*100):0;document.getElementById("storageUsed").textContent=humanBytes(used);document.getElementById("storageLimit").textContent=limit>0?humanBytes(limit):"Tidak terbatas / tidak tersedia";document.getElementById("storageFree").textContent=limit>0?humanBytes(free):"—";document.getElementById("storageBar").style.width=pct+"%";document.getElementById("storagePercent").textContent=limit>0?pct.toFixed(1)+"% terpakai":"Persentase tidak tersedia";document.getElementById("storageUpdated").textContent="Diperbarui "+new Date().toLocaleTimeString("id-ID");
+    const w=document.getElementById("storageWarning");w.className="storage-warning";if(limit<=0){w.textContent="Google tidak mengembalikan batas kuota numerik. Periksa penyimpanan di one.google.com/storage."}else if(pct>=95){w.classList.add("danger");w.textContent="Kritis: kapasitas Drive tersisa kurang dari 5%. Hentikan upload besar dan kosongkan ruang terlebih dahulu."}else if(pct>=80){w.classList.add("warn");w.textContent="Peringatan: kapasitas Drive sudah terpakai minimal 80%. Evaluasi file master dan arsip."}else{w.textContent="Pemakaian file Drive masih di bawah ambang 80%. *Gmail dan Google Photos dapat memakai kuota bersama, jadi sisa akun sebenarnya bisa lebih kecil. Batas upload aplikasi tetap 15 MB per file."}
+    if(showOverlay){updateBusy("Informasi kapasitas berhasil diperbarui",100,"Angka menunjukkan pemakaian file Drive; layanan Google lain dapat berbagi kuota.");setTimeout(hideBusy,650)}return d;
+  }catch(e){document.getElementById("storageWarning").textContent="Tidak dapat membaca kuota: "+e.message;if(showOverlay)hideBusy();throw e}finally{btn.disabled=false;btn.textContent="↻ Perbarui kapasitas"}
+}
+document.getElementById("refreshStorage").onclick=()=>refreshDriveStorage(true).catch(e=>toast("Gagal membaca kuota Drive"));
 // Deployment proof: fetch the latest commit touching index.html from the public GitHub repository.
 (async()=>{const status=document.getElementById("deployStatus"),sha=document.getElementById("commitSha");try{const r=await fetch("https://api.github.com/repos/dredexplorer/csa-academy/commits?path=index.html&per_page=1",{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});if(!r.ok)throw Error("GitHub API "+r.status);const a=await r.json();if(!a.length)throw Error("Commit belum ditemukan");status.textContent="Commit ditemukan";status.style.color="#9be5bd";const journey=document.getElementById("releaseDeployState");if(journey)journey.textContent="Commit GitHub terdeteksi — pastikan Pages sudah selesai deploy.";sha.textContent=a[0].sha.slice(0,12);sha.title=a[0].sha;sha.parentElement.title="Commit terakhir pada index.html: "+a[0].commit.author.date;}catch(e){status.textContent="Belum terverifikasi";sha.textContent="GitHub tidak dapat diperiksa";const journey=document.getElementById("releaseDeployState");if(journey)journey.textContent="Commit / deployment belum dapat diverifikasi.";}})();
 function showBusy(title,message,percent=8,step="Jangan tutup halaman ini."){
@@ -346,9 +365,10 @@ document.getElementById("uploadEvidence").onclick=async()=>{
   const title=document.getElementById("workTitle").value.trim();
   if(!title){alert("Isi judul karya terlebih dahulu.");return}
   if(!file){alert("Pilih foto atau video yang akan diunggah.");return}
-  if(file.size>15*1024*1024){alert("Ukuran file maksimal 15 MB untuk upload melalui aplikasi ini.");return}
+  if(file.size>15*1024*1024){alert("Ukuran file maksimal 15 MB untuk upload melalui aplikasi ini. Batas ini adalah batas transport aplikasi, bukan kuota Google Drive.");return}
   const cfg=JSON.parse(localStorage.getItem("csmDriveConfig")||"{}");
   if(!cfg.url||!cfg.token){alert("Konfigurasikan Google Drive terlebih dahulu.");return}
+  try{const quota=await refreshDriveStorage(false);if(quota&&Number(quota.limit)>0&&Number(quota.available)<file.size+1024*1024){alert("Upload dibatalkan: ruang Google Drive tersisa tidak cukup untuk file dan thumbnail. Kosongkan ruang atau periksa paket penyimpanan.");return}}catch(quotaErr){if(!confirm("Kuota Google Drive tidak dapat diperiksa. Tetap lanjutkan upload dengan batas aplikasi 15 MB?"))return}
   const status=document.getElementById("driveStatus");status.textContent="Upload sedang diproses...";
   showBusy("Menyiapkan karya CSM","Membaca file yang dipilih...",8,"File asli tidak akan diubah.");
   try{
@@ -373,6 +393,7 @@ document.getElementById("importBtn").onclick=()=>document.getElementById("import
 document.getElementById("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||typeof x!=="object"||!x.done||!x.ready)throw Error();state=x;save();toast("Progres berhasil dipulihkan")}catch(err){alert("File backup tidak valid.")}e.target.value=""};
 document.getElementById("workDate").value=new Date().toISOString().slice(0,10);document.getElementById("noteDate").value=new Date().toISOString().slice(0,10);
 renderAll();
+if(driveConfig.url&&driveConfig.token){refreshDriveStorage(false).catch(()=>{});}
 </script>
 
 <script>

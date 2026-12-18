@@ -1,0 +1,10 @@
+CSM Academy v1.6.0 — Storage Intelligence
+
+- Added Google Drive storage meter: Drive-used bytes, reported limit, and a Drive-only remaining estimate.
+- Added 80% warning and 95% critical warning thresholds.
+- Added pre-upload free-space check with a small thumbnail safety margin.
+- Added manual refresh and automatic quota refresh when saved Drive configuration is present.
+- Added Apps Script action=storage using DriveApp.getStorageUsed() and DriveApp.getStorageLimit().
+- Existing upload transport limit remains 15 MB per file. This is NOT the Google Drive quota.
+- No video compression or resumable upload is included in this release.
+- No existing portfolio files or local progress are modified.
