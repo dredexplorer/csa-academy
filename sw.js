@@ -1,4 +1,4 @@
-const CACHE_NAME = "csm-academy-v1-4";
+const CACHE_NAME = "csm-academy-v1-5";
 const APP_SHELL = [
   "./",
   "./index.html",

@@ -7,7 +7,7 @@
   <meta name="description" content="CSM Academy — belajar DJI Neo 2 dari beginner hingga aerial content creator.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>CSM Academy v1.4.0 — DJI Neo 2 Learning Hub</title>
+<title>CSM Academy v1.5.0 — DJI Neo 2 Learning Hub</title>
 <style>
 :root{--navy:#10233f;--navy2:#172f52;--blue:#19a9d6;--sky:#e9f7fc;--gold:#e9b949;--ink:#1c2938;--muted:#718096;--line:#e5ebf1;--bg:#f4f7fa;--white:#fff;--green:#16865b;--red:#c65353;--shadow:0 8px 28px rgba(16,35,63,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -105,6 +105,10 @@ img, video, iframe, canvas, table { max-width:100%; }
   .toast { left:12px; right:12px; bottom:12px; text-align:center; }
 }
 
+
+.gallery-tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}.gallery-tools select{border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff;color:var(--navy)}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.work-tile{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;min-width:0}.work-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#eaf0f5;display:block}.work-thumb-placeholder{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#eaf0f5;color:#55708a;font-size:34px}.work-body{padding:12px}.work-body h3{font-size:15px;margin:8px 0;color:var(--navy);overflow-wrap:anywhere}.work-body p{font-size:12px;color:var(--muted);white-space:pre-wrap}.work-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}.media-note{font-size:11px;color:var(--muted);margin-top:7px}
+@media(max-width:700px){.work-grid{grid-template-columns:1fr 1fr;gap:9px}.work-body{padding:9px}.work-body h3{font-size:13px}}@media(max-width:420px){.work-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -120,7 +124,7 @@ img, video, iframe, canvas, table { max-width:100%; }
     <button data-view="portfolio"><span class="ico">▧</span>Portofolio</button>
     <button data-view="notes"><span class="ico">✎</span>Catatan</button>
   </nav></div>
-  <div class="release-proof" id="releaseProof"><div class="proof-line"><b>APP VERSION</b><b>v1.4.0</b></div><div class="proof-line"><span>BUILD</span><span>2026-12-17</span></div><div class="proof-line"><span>GITHUB</span><span class="proof-status" id="deployStatus">Memeriksa…</span></div><div style="margin-top:4px">Commit: <code id="commitSha">Menunggu verifikasi GitHub</code></div></div><div class="side-note"><b>YOUR WORLD, FROM ABOVE.</b>Belajar bertahap. Terbang aman. Hasilkan karya yang bernilai.</div>
+  <div class="release-proof" id="releaseProof"><div class="proof-line"><b>APP VERSION</b><b>v1.5.0</b></div><div class="proof-line"><span>BUILD</span><span>2026-12-17</span></div><div class="proof-line"><span>GITHUB</span><span class="proof-status" id="deployStatus">Memeriksa…</span></div><div style="margin-top:4px">Commit: <code id="commitSha">Menunggu verifikasi GitHub</code></div></div><div class="side-note"><b>YOUR WORLD, FROM ABOVE.</b>Belajar bertahap. Terbang aman. Hasilkan karya yang bernilai.</div>
 </aside>
 <main>
   <header class="topbar">
@@ -163,12 +167,12 @@ img, video, iframe, canvas, table { max-width:100%; }
       <input id="evidenceFile" type="file" accept="image/*,video/*">
       <label class="field">Visibilitas</label>
       <select id="workVisibility"><option value="private">Privat — hanya pemilik</option><option value="public">Portofolio pilihan — bisa dibagikan</option></select>
-      <p class="small muted">Batas upload disarankan 15 MB per file. File disimpan di Google Drive.</p>
+      <p class="small muted">Batas upload saat ini 15 MB per file melalui Apps Script. Thumbnail dibuat otomatis untuk foto/video; master file tidak dikompres.</p><div class="media-note">Catatan: batas ini akan dievaluasi pada tahap upload besar/resumable. Jangan menganggapnya sebagai kuota Google Drive.</div>
       <label class="field">Link file / video (opsional)</label><input id="workLink" type="url" placeholder="Diisi otomatis setelah upload"><label class="field">Catatan</label><textarea id="workNote" rows="3" placeholder="Teknik yang digunakan, hasil evaluasi..."></textarea><button class="btn blue" id="uploadEvidence" style="margin-top:12px">↑ Upload bukti ke Drive</button>
       <button class="btn primary" id="addWork" style="margin-top:8px">+ Simpan karya tanpa upload</button>
       <div class="small muted" id="driveStatus" style="margin-top:8px">Drive belum dikonfigurasi. Buka Pengaturan Google Drive di bawah ini.</div>
       <div class="drive-settings" id="driveSettings"><h3>⚙ Pengaturan Google Drive</h3><p class="hint">Masukkan URL Web App Apps Script (akhiran /exec) dan token yang sudah disimpan di Script Properties.</p><label class="field" for="driveUrl">Web App URL</label><input id="driveUrl" type="url" autocomplete="url" placeholder="https://script.google.com/macros/s/.../exec"><label class="field" for="driveToken">Kode akses / Secret token</label><input id="driveToken" type="password" autocomplete="new-password" placeholder="Tempel token rahasia di sini"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="saveDriveConfig" type="button">Simpan pengaturan</button><button class="btn" id="toggleDriveToken" type="button">Lihat token</button></div><div class="small muted" id="driveConfigStatus" role="status" style="margin-top:8px">Belum tersimpan pada browser ini.</div><p class="hint">Token disimpan di browser perangkat ini saja. Jangan bagikan token atau commit ke GitHub.</p></div></div>
-      <div class="card span-7"><div class="section-head" style="margin-top:0"><div><h2>Portofolio CSM</h2><p>Daftar karya dan latihan yang sudah dibuat.</p></div></div><div id="workList" class="empty">Belum ada karya. Tambahkan hasil latihan pertamamu.</div></div>
+      <div class="card span-7"><div class="section-head" style="margin-top:0"><div><h2>Portofolio CSM</h2><p>Daftar karya dan latihan yang sudah dibuat.</p></div></div><div class="gallery-tools"><select id="galleryType"><option value="all">Semua media</option><option value="image">Foto</option><option value="video">Video</option></select><select id="galleryVisibility"><option value="all">Semua visibilitas</option><option value="private">Privat</option><option value="public">Publik</option></select></div><div id="workList" class="empty">Belum ada karya. Tambahkan hasil latihan pertamamu.</div></div>
     </div>
   </section>
 
@@ -243,7 +247,19 @@ function toggleLesson(id,v){state.done[id]=v;save()}
 function renderReadiness(){document.getElementById("readinessList").innerHTML=readiness.map((t,i)=>`<label class="checkrow"><input type="checkbox" ${state.ready[i]?'checked':''} onchange="toggleReady(${i},this.checked)"><span>${t}</span></label>`).join("");let n=readiness.filter((_,i)=>state.ready[i]).length;document.getElementById("readyPct").textContent=pct(n,readiness.length)+"%";document.getElementById("readyBar").style.width=pct(n,readiness.length)+"%"}
 function toggleReady(i,v){state.ready[i]=v;save()}
 function renderTasks(){document.getElementById("taskList").innerHTML=tasks.map((t,i)=>`<div class="task-card"><div class="task-meta"><span class="pill">${t[2]}</span>${state.exams.some(e=>e.task===i)?'<span class="pill post">Ada hasil</span>':''}</div><h3>${t[0]}</h3><p>${t[1]}</p><button class="btn" onclick="document.getElementById('examName').value='${t[0]}';document.getElementById('examName').focus()">Input hasil →</button></div>`).join("");document.getElementById("examHistory").innerHTML=state.exams.length?state.exams.slice().reverse().map(e=>`<div class="task-card"><b>${escapeHtml(e.name)}</b><div class="score">${e.score}/100 · ${e.score>=80?'Lulus target':'Perlu perbaikan'}</div><p>${escapeHtml(e.note||'Tidak ada catatan')}</p><small class="muted">${e.date}</small></div>`).join(""):'Belum ada hasil ujian.'}
-function renderPortfolio(){document.getElementById("portfolioCount").textContent=state.works.length;document.getElementById("workList").innerHTML=state.works.length?state.works.slice().reverse().map((w,i)=>`<div class="task-card"><div class="task-meta"><span class="pill">${escapeHtml(w.type)}</span><span class="pill">${escapeHtml(w.date||'Tanpa tanggal')}</span></div><h3>${escapeHtml(w.title)}</h3><p>${escapeHtml(w.note||'')}</p><div class="task-meta"><span class="pill">${w.visibility==="public"?"Portofolio dibagikan":"Privat"}</span>${w.fileName?`<span class="pill">${escapeHtml(w.fileName)}</span>`:""}</div>${w.link?`<a href="${escapeAttr(w.link)}" target="_blank" rel="noopener">Buka karya ↗</a>`:''}<div style="text-align:right"><button class="btn danger" onclick="deleteWork(${state.works.length-1-i})">Hapus</button></div></div>`).join(""):'<div class="empty">Belum ada karya. Tambahkan hasil latihan pertamamu.</div>'}
+function renderPortfolio(){
+  document.getElementById("portfolioCount").textContent=state.works.length;
+  const ft=document.getElementById("galleryType")?.value||"all", fv=document.getElementById("galleryVisibility")?.value||"all";
+  const items=state.works.map((w,i)=>({...w,_index:i})).reverse().filter(w=>(ft==="all"||(ft==="image"?String(w.mimeType||"").startsWith("image/"):String(w.mimeType||"").startsWith("video/")))&&(fv==="all"||(w.visibility||"private")===fv));
+  document.getElementById("workList").innerHTML=items.length?'<div class="work-grid">'+items.map(w=>{
+    const isVideo=String(w.mimeType||"").startsWith("video/");
+    const thumb=w.thumbnailUrl||"";
+    const media=thumb?`<img class="work-thumb" src="${escapeAttr(thumb)}" alt="Preview ${escapeAttr(w.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`:' ';
+    return `<article class="work-tile">${media}<div class="work-thumb-placeholder" style="${thumb?'display:none':''}">${isVideo?'▶':'▧'}</div><div class="work-body"><div class="task-meta"><span class="pill">${escapeHtml(w.type||'Karya')}</span><span class="pill">${escapeHtml(w.date||'Tanpa tanggal')}</span></div><h3>${escapeHtml(w.title)}</h3><div class="task-meta"><span class="pill">${w.visibility==='public'?'Publik':'Privat'}</span><span class="pill">${isVideo?'Video':(String(w.mimeType||'').startsWith('image/')?'Foto':'File')}</span></div>${w.note?`<p>${escapeHtml(w.note)}</p>`:''}<div class="work-actions">${w.link?`<a href="${escapeAttr(w.link)}" target="_blank" rel="noopener">Buka karya ↗</a>`:'<span class="small muted">Tanpa file</span>'}<button class="btn danger" onclick="deleteWork(${w._index})">Hapus</button></div></div></article>`;
+  }).join('')+'</div>':'<div class="empty">Belum ada karya pada filter ini.</div>';
+}
+document.getElementById("galleryType").addEventListener("change",renderPortfolio);
+document.getElementById("galleryVisibility").addEventListener("change",renderPortfolio);
 function deleteWork(i){if(confirm("Hapus catatan karya ini?")){state.works.splice(i,1);save()}}
 function renderJournal(){document.getElementById("journalList").innerHTML=state.journals.length?state.journals.slice().reverse().map(j=>`<div class="task-card"><b>${escapeHtml(j.date)}</b><p style="white-space:pre-wrap">${escapeHtml(j.text)}</p></div>`).join(""):'<p class="muted small">Belum ada catatan.</p>'}
 function renderDashboard(){let all=allLessons(),n=all.filter(x=>state.done[x.id]).length;document.getElementById("overallPct").textContent=pct(n,all.length)+"%";document.getElementById("overallBar").style.width=pct(n,all.length)+"%";document.getElementById("doneCount").textContent=`${n}/${all.length}`;let readyN=readiness.filter((_,i)=>state.ready[i]).length;document.getElementById("readyPct").textContent=pct(readyN,readiness.length)+"%";document.getElementById("phaseSummary").innerHTML=phases.map((p,pi)=>{let d=p.lessons.filter((_,li)=>state.done[`${pi}-${li}`]).length;return `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><b>${p.title}</b><span class="muted">${d}/${p.lessons.length}</span></div><div class="progress"><i style="width:${pct(d,p.lessons.length)}%"></i></div></div>`}).join("");let next=all.find(x=>!state.done[x.id]);document.getElementById("nextFocus").innerHTML=next?`<span class="pill">${next.p.title}</span><h3 style="color:var(--navy);margin:10px 0 5px">${next.l[0]} · ${next.l[1]}</h3><p class="muted">${next.l[2]}</p><button class="btn primary" onclick="showView('curriculum')">Lanjut belajar →</button>`:'<b>Semua modul ditandai selesai.</b><p>Siapkan ujian akhir dan evaluasi portofolio.'}
@@ -266,6 +282,16 @@ document.getElementById("saveDriveConfig").onclick=()=>{
 document.getElementById("toggleDriveToken").onclick=()=>{const el=document.getElementById("driveToken");el.type=el.type==="password"?"text":"password";document.getElementById("toggleDriveToken").textContent=el.type==="password"?"Lihat token":"Sembunyikan token";};
 // Deployment proof: fetch the latest commit touching index.html from the public GitHub repository.
 (async()=>{const status=document.getElementById("deployStatus"),sha=document.getElementById("commitSha");try{const r=await fetch("https://api.github.com/repos/dredexplorer/csa-academy/commits?path=index.html&per_page=1",{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"});if(!r.ok)throw Error("GitHub API "+r.status);const a=await r.json();if(!a.length)throw Error("Commit belum ditemukan");status.textContent="Commit ditemukan";status.style.color="#9be5bd";sha.textContent=a[0].sha.slice(0,12);sha.title=a[0].sha;sha.parentElement.title="Commit terakhir pada index.html: "+a[0].commit.author.date;}catch(e){status.textContent="Belum terverifikasi";sha.textContent="GitHub tidak dapat diperiksa";}})();
+async function makeMediaThumbnail(file){
+  const maxW=640, quality=.78;
+  if(file.type.startsWith("image/")){
+    const bmp=await createImageBitmap(file);const scale=Math.min(1,maxW/bmp.width);const c=document.createElement("canvas");c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);bmp.close?.();return c.toDataURL("image/jpeg",quality).split(",")[1];
+  }
+  if(file.type.startsWith("video/")){
+    const url=URL.createObjectURL(file);try{const v=document.createElement("video");v.preload="metadata";v.muted=true;v.playsInline=true;v.src=url;await new Promise((res,rej)=>{v.onloadeddata=()=>res();v.onerror=()=>rej(Error("Video tidak dapat dibaca untuk membuat thumbnail"));});try{v.currentTime=Math.min(1,Math.max(0,(v.duration||1)*.1));await new Promise(res=>{v.onseeked=()=>res();setTimeout(res,1800)});}catch(_){}const scale=Math.min(1,maxW/v.videoWidth);const c=document.createElement("canvas");c.width=Math.max(1,Math.round(v.videoWidth*scale));c.height=Math.max(1,Math.round(v.videoHeight*scale));c.getContext("2d").drawImage(v,0,0,c.width,c.height);return c.toDataURL("image/jpeg",quality).split(",")[1];}finally{URL.revokeObjectURL(url)}
+  }
+  return "";
+}
 document.getElementById("uploadEvidence").onclick=async()=>{
   const file=document.getElementById("evidenceFile").files[0];
   const title=document.getElementById("workTitle").value.trim();
@@ -277,11 +303,12 @@ document.getElementById("uploadEvidence").onclick=async()=>{
   const status=document.getElementById("driveStatus");status.textContent="Mengunggah file... jangan tutup halaman.";
   try{
     const base64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(",")[1]);r.onerror=reject;r.readAsDataURL(file)});
-    const payload={token:cfg.token,title,category:document.getElementById("workType").value,date:document.getElementById("workDate").value,note:document.getElementById("workNote").value.trim(),visibility:document.getElementById("workVisibility").value,fileName:file.name,mimeType:file.type||"application/octet-stream",base64};
+    status.textContent="Membuat thumbnail...";const thumbnailBase64=await makeMediaThumbnail(file);
+    const payload={token:cfg.token,title,category:document.getElementById("workType").value,date:document.getElementById("workDate").value,note:document.getElementById("workNote").value.trim(),visibility:document.getElementById("workVisibility").value,fileName:file.name,mimeType:file.type||"application/octet-stream",base64,thumbnailBase64,thumbnailName:(file.name.replace(/\.[^.]+$/,"")||"preview")+"_thumbnail.jpg"};
     const response=await fetch(cfg.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),redirect:"follow"});
     const result=await response.json();
     if(!result.ok)throw new Error(result.error||"Upload gagal");
-    state.works.push({title,type:payload.category,date:payload.date,link:result.url,note:payload.note,visibility:payload.visibility,fileName:file.name,driveFileId:result.fileId});
+    state.works.push({title,type:payload.category,date:payload.date,link:result.url,note:payload.note,visibility:payload.visibility,fileName:file.name,mimeType:file.type||"",driveFileId:result.fileId,thumbnailUrl:result.thumbnailUrl||""});
     document.getElementById("evidenceFile").value="";
     ["workTitle","workLink","workNote"].forEach(id=>document.getElementById(id).value="");
     save();status.textContent=payload.visibility==="public"?"Upload selesai. Link portofolio dapat dibagikan.":"Upload selesai. File tetap privat di Google Drive.";

@@ -1,0 +1,27 @@
+CSM ACADEMY v1.5.0 — PORTFOLIO GALLERY & SMART THUMBNAILS
+
+NEW
+- Portfolio list changed to responsive gallery cards.
+- Automatic JPEG thumbnail generation for image uploads.
+- Automatic video frame thumbnail generation in the browser.
+- Thumbnail files are stored beside the original evidence in Google Drive.
+- Thumbnail permission follows the original file visibility: private stays private; public thumbnail is shared by link.
+- Gallery filters: all/photo/video and all/private/public.
+- Original uploaded media is not recompressed or overwritten.
+
+IMPORTANT LIMITATIONS
+- Upload bridge remains limited to 15 MB per original file. This release does NOT implement large-video compression or resumable upload.
+- Thumbnail generation happens in the browser. Some codecs or very large videos may fail to generate a preview; the upload may need to be retried with a supported MP4.
+- Private thumbnail preview may require the same Google account to be signed in in the browser. If the thumbnail cannot load, the card shows a generic media icon; the original file remains private in Drive.
+- Drive quota monitoring is not included: Apps Script DriveApp does not provide a reliable per-account total quota for this simple bridge. Do not display a fabricated capacity figure.
+- Existing portfolio records saved before v1.5 do not have thumbnailUrl; they display a generic icon. Re-upload only if you want a thumbnail, and avoid creating duplicate records unnecessarily.
+
+DEPLOYMENT
+- Replace index.html, sw.js, manifest.webmanifest and icons/ in the GitHub repository root.
+- Update the existing Apps Script project with the included GoogleAppsScript_Code.gs, save, then Deploy > Manage deployments > Edit > New version > Deploy.
+- Keep the existing Script Property CSM_UPLOAD_TOKEN unchanged. Do not paste it into GitHub or send it in chat.
+- Reuse the existing Web App /exec URL if updating the deployment.
+- Test one small private photo, one small public photo, then one short MP4 under 15 MB.
+
+RELEASE PROOF
+- Package/build created locally. GitHub commit and GitHub Pages deployment are NOT verified by this package. The app's sidebar commit indicator checks the public repository's latest commit touching index.html; confirm it after upload.
